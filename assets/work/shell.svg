@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+<defs>
+<radialGradient id="bg"><stop stop-color="#12574d"/><stop offset="1" stop-color="#061e1b"/></radialGradient>
+<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 34V0h34" fill="none" stroke="#81ef9c" opacity=".14"/></pattern>
+<filter id="shadow"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<rect width="720" height="440" fill="url(#bg)"/><rect width="720" height="440" fill="url(#grid)"/>
+<g transform="translate(92 51) rotate(-4 268 168)">
+<rect y="16" width="540" height="348" rx="18" filter="url(#shadow)" opacity=".48"/>
+<rect width="540" height="338" rx="17" fill="#0d181a" stroke="#5c938a" stroke-width="1.8"/>
+<path d="M0 47H540" stroke="#315452"/>
+<circle cx="27" cy="24" fill="#f86359" r="6"/><circle cx="48" cy="24" fill="#efb746" r="6"/><circle cx="69" cy="24" fill="#7ae8a9" r="6"/>
+<g font-family="monospace" font-size="20" fill="#c3d8d2">
+<text x="270" y="30" font-size="17" text-anchor="middle">MyShell · C++17</text>
+<text x="30" y="95"><tspan fill="#72e9ac">$ </tspan>docker run -it myshell</text>
+<text x="30" y="163" font-size="51" font-weight="bold" fill="#92ffc7">&gt;_ MyShell</text>
+<text x="30" y="218" fill="#72e9ac">myshell $ <tspan fill="#e8f5ed">echo Hello, Linux</tspan></text>
+<text x="30" y="252">Hello, Linux</text>
+<text x="30" y="296" fill="#72e9ac">myshell $ ▌</text>
+</g></g></svg>

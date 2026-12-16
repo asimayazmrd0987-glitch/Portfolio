@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+<defs>
+ <linearGradient id="base" x1=".1" y1="0" x2="1" y2="1"><stop stop-color="#0e183b"/><stop offset=".58" stop-color="#2056ab"/><stop offset="1" stop-color="#382388"/></linearGradient>
+ <pattern id="lines" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M6 0v12" stroke="white" opacity=".1"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="720" height="440" fill="url(#base)"/>
+<rect width="720" height="440" fill="url(#lines)"/>
+<g transform="translate(64 70)">
+  <rect width="494" height="102" rx="18" y="8" filter="url(#shadow)" opacity=".3"/>
+  <rect width="494" height="102" rx="18" fill="#132440" stroke="#72affd" stroke-width="2"/>
+  <rect width="79" height="52" x="22" y="25" rx="10" fill="#175153"/>
+  <g font-family="monospace"><text fill="#79ffe0" x="39" y="60" font-weight="bold" font-size="24">GET</text>
+  <text x="125" y="59" font-size="21" fill="#c4e6ff">/api/v1/projects</text>
+  <rect x="380" y="25" width="90" height="52" rx="11" fill="#5189ff"/><text x="425" y="58" fill="white" text-anchor="middle" font-size="19">Send</text></g>
+</g>
+<path d="M138 172v81q0 25 25 25h62" stroke="#a3d2ff" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+<g transform="translate(210 209)" font-family="monospace" font-size="20">
+ <rect width="446" height="165" rx="18" y="12" filter="url(#shadow)" opacity=".3"/>
+ <rect width="446" height="165" rx="18" fill="#0d1730" stroke="#72affd" stroke-width="2"/>
+ <text x="27" y="40" fill="#6affe7">200 OK</text><text x="410" y="40" fill="#b4bfef" text-anchor="end" font-size="17">application/json</text>
+ <path d="M1 59H445" stroke="#364773"/>
+ <text x="27" y="102" fill="#e8eafa">{ <tspan fill="#79b7fa">"project"</tspan>: <tspan fill="#ffc082">"API Sisyphus"</tspan>,</text>
+ <text x="27" y="135" fill="#e8eafa">  <tspan fill="#79b7fa">"ok"</tspan>: <tspan fill="#83eaef">true</tspan> }</text>
+</g>
+</svg>

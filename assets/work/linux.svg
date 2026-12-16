@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440">
+  <defs>
+    <linearGradient id="sky" x1=".8" y1="0" x2=".15" y2="1">
+      <stop stop-color="#191749"/><stop offset=".4" stop-color="#6744bc"/><stop offset=".75" stop-color="#df7b97"/><stop offset="1" stop-color="#ffba75"/>
+    </linearGradient>
+    <linearGradient id="planet" x2="0" y2="1">
+      <stop stop-color="#ffeac4"/><stop offset="1" stop-color="#f487a6"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".2" y2="1">
+      <stop stop-color="#9751a9"/><stop offset="1" stop-color="#351e73"/>
+    </linearGradient>
+    <linearGradient id="hill2" x2=".85" y2="1">
+      <stop stop-color="#382473"/><stop offset="1" stop-color="#140f37"/>
+    </linearGradient>
+    <filter id="glow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="29"/></filter>
+    <filter id="shadow" x="-35%" y="-40%" width="175%" height="190%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="texture"><feTurbulence baseFrequency=".6" numOctaves="2" stitchTiles="stitch"/></filter>
+    <clipPath id="monitor"><rect x="65" y="45" width="590" height="351" rx="14"/></clipPath>
+  </defs>
+  <rect width="720" height="440" fill="#221635"/>
+  <circle cx="402" cy="232" r="275" fill="#7455f4" filter="url(#glow)" opacity=".31"/>
+  <rect width="720" height="440" filter="url(#texture)" opacity=".07"/>
+  <rect x="57" y="37" width="606" height="367" rx="20" fill="#100e17" stroke="#ba9de9" stroke-opacity=".47"/>
+  <g clip-path="url(#monitor)">
+    <rect x="65" y="45" width="590" height="351" fill="url(#sky)"/>
+    <circle cx="510" cy="194" r="81" fill="#ffb389" opacity=".88" filter="url(#glow)"/>
+    <circle cx="510" cy="194" r="62" fill="url(#planet)"/>
+    <path d="M65 233 130 196 168 206 268 159 377 213 422 194 498 237 557 207 587 218 636 160 655 174V395H65Z" fill="#a765c0"/>
+    <path d="M65 262 176 235 275 182 347 246 410 207 490 260 545 241 599 198 664 236V395H65Z" fill="url(#hill)"/>
+    <path d="m65 246 121 24 53-13 142 62 45-24 136-33 124-66v211H65Z" fill="#442975"/>
+    <path d="m65 332 135-20 215 47 140-55 104-74v186H65Z" fill="url(#hill2)"/>
+    <path d="M65 289q90 18 230 60t220 21q104-36 150-85v140H65Z" fill="#151132"/>
+    <path d="M120 127h2m354-32h1m-35 23h1m155-21h1m-28 38h2m32 23h1m-70-48h1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    <rect width="720" height="440" filter="url(#texture)" opacity=".08"/>
+    <rect x="65" y="45" width="590" height="24" fill="#16151c"/>
+    <g fill="#f8f6f4" font-family="sans-serif" font-size="11" font-weight="bold">
+      <text x="80" y="61">Activities</text><text x="328" y="61">Wed 12:40</text>
+      <path d="M594 54q6-4 12 0l-6 7zm17 2h3l4-3v8l-4-3h-3zm14-2h10v6h-10z"/>
+    </g>
+    <rect x="80" y="113" width="43" height="237" rx="12" fill="#1c1528" opacity=".88"/>
+    <g transform="translate(101 137)">
+      <circle r="14" fill="#ff822a"/><circle r="9" cy="2" fill="#6f3ada"/>
+      <path d="M-11-7Q-13 10 4 10Q-6 10-3-4Z" fill="#ffcb45"/>
+      <rect x="-14" y="29" width="28" height="24" rx="5" fill="#ef8525"/><rect x="-14" y="33" width="28" height="20" rx="4" fill="#e6e8eb"/>
+      <path d="M-14 69 2 80 13 91V62L2 73-10 83" fill="none" stroke="#35baff" stroke-width="5"/>
+      <rect x="-14" y="105" width="28" height="26" rx="4" fill="#333" stroke="#bababa"/>
+      <path d="m-8 114 5 4-5 4m7 1h7" stroke="white" stroke-width="2" fill="none"/>
+      <circle cy="155" r="12" stroke="#eef" fill="#78799e" stroke-width="4"/>
+      <path d="M-8 188h1m7 0h1m7 0h1m-17 8h1m7 0h1m7 0h1m-17 8h1m7 0h1m7 0h1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <rect x="164" y="143" width="318" height="198" rx="13" fill="#04040c" opacity=".6" filter="url(#shadow)"/>
+    <rect x="158" y="120" width="321" height="206" rx="10" fill="#180f24" fill-opacity=".94" stroke="#9687b3" stroke-opacity=".6"/>
+    <path d="M158 146v-15q0-11 11-11h299q11 0 11 11v15Z" fill="#302b38"/>
+    <text x="314" y="137" font-family="monospace" fill="#f9f6ff" font-size="11" text-anchor="middle">asim@ubuntu: ~ </text>
+    <circle cx="464" cy="133" r="6" fill="#fb6833"/><circle cx="446" cy="133" r="5" fill="#72717c"/>
+    <g font-family="monospace" font-size="13" fill="#efedfa">
+      <text x="174" y="171"><tspan fill="#95e790">asim@ubuntu</tspan><tspan fill="#b78fff">:~</tspan>$ neofetch</text>
+      <text x="279" y="205" fill="#ff8055">asim@ubuntu</text>
+      <text x="279" y="226">OS: Web Linux</text><text x="279" y="245">Desktop: GNOME</text><text x="279" y="264">Shell: bash</text>
+      <text x="174" y="305"><tspan fill="#95e790">asim@ubuntu</tspan><tspan fill="#b78fff">:~</tspan>$ ▌</text>
+    </g>
+    <g transform="translate(218 232)" fill="#f06232">
+      <circle r="25" fill="none" stroke="#f06232" stroke-width="9" stroke-dasharray="45 7.36" transform="rotate(8)"/>
+      <circle cx="-32" r="7" stroke="#180f24" stroke-width="2"/><circle cx="16" cy="28" r="7" stroke="#180f24" stroke-width="2"/><circle cx="16" cy="-28" r="7" stroke="#180f24" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

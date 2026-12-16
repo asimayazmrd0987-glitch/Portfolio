@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+<defs>
+<radialGradient id="bg"><stop stop-color="#591d4b"/><stop offset="1" stop-color="#1a1021"/></radialGradient>
+<linearGradient id="shield" x2=".8" y2="1"><stop stop-color="#ff888f"/><stop offset=".5" stop-color="#fa456d"/><stop offset="1" stop-color="#9e2465"/></linearGradient>
+<pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" fill="#ffcade" r="1.4" opacity=".27"/></pattern>
+<filter id="blur" height="200%" width="200%" x="-50%" y="-50%"><feGaussianBlur stdDeviation="15"/></filter>
+<g id="n">
+ <circle r="29" fill="#e83272" filter="url(#blur)" opacity=".6"/>
+ <circle r="23" fill="#371226" stroke="#e661a0" stroke-width="2"/>
+ <circle r="9" fill="#ffaab9"/>
+</g>
+</defs>
+<rect width="720" height="440" fill="url(#bg)"/><rect width="720" height="440" fill="url(#dot)"/>
+<g fill="none" stroke="#eb547a" stroke-width="3" stroke-linejoin="round">
+ <path d="M-50 200H88l100-99h144M87 200l93 114H335m-148-215 115 124h152l98-84h87l85-65M410 215l118 129h222M628 136l-99 208M93 200v165l-80 76" opacity=".67"/>
+ <path d="M111 1l76 98M434 141l51-91h285M630 137l133 126M179 311l64 156" stroke-dasharray="7 7" opacity=".5"/>
+</g>
+<use href="#n" x="87" y="200"/><use href="#n" x="186" y="100"/><use href="#n" x="180" y="314"/><use href="#n" x="528" y="344"/><use href="#n" x="629" y="137"/><use href="#n" x="485" y="50"/>
+<g transform="translate(360 216)">
+  <circle r="139" fill="#211324" stroke="#f876ac" stroke-width="1.4"/>
+  <circle r="159" fill="none" stroke="#f55a9e" stroke-dasharray="4 8" opacity=".9"/>
+  <path d="M0-108Q43-80 89-76V-6Q87 63 0 111Q-87 63-89-6V-76Q-43-80 0-108Z" fill="url(#shield)" stroke="#ffaabb" stroke-width="3"/>
+  <path d="M0-91Q33-70 73-63V-7Q72 52 0 93Q-72 52-73-7V-63Q-33-70 0-91Z" fill="#331525"/>
+  <rect x="-34" y="-14" width="68" height="56" rx="10" fill="#ff708b"/>
+  <path d="M-21-9V-27a21 21 0 0 1 42 0v18" fill="none" stroke="#ff708b" stroke-width="10"/>
+  <circle cy="8" r="9" fill="#271221"/><path d="M0 12v15" stroke="#271221" stroke-width="9"/>
+</g></svg>

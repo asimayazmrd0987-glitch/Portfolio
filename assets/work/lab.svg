@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#8ae9e0"/><stop offset="1" stop-color="#0d83b8"/></linearGradient>
+  <linearGradient id="tube" x2="1" y2=".1"><stop stop-color="#0c67a4"/><stop offset=".25" stop-color="#30bbc4"/><stop offset="1" stop-color="#93e4d7"/></linearGradient>
+  <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.7" fill="white" opacity=".35"/></pattern>
+  <filter id="shadow"><feGaussianBlur stdDeviation="11"/></filter>
+</defs>
+<rect width="720" height="440" fill="url(#bg)"/>
+<rect width="720" height="440" fill="url(#dots)"/>
+<rect x="80" y="67" width="562" height="330" rx="20" filter="url(#shadow)" opacity=".3" fill="#044563"/>
+<rect x="75" y="48" width="570" height="344" rx="18" fill="#f4fcff"/>
+<path d="M75 113H645" stroke="#ccdedf"/>
+<path fill="#0b9a93" d="M117 63h12v12h12v12h-12v12h-12V87h-12V75h12Z"/>
+<g font-family="sans-serif" fill="#0a3655">
+<text x="156" y="78" font-weight="700" font-size="15">Kuwait Diagnostic</text><text x="156" y="94" font-size="13">Laboratory</text>
+<rect x="475" y="68" width="132" height="29" rx="14" fill="#09837c"/>
+<text x="541" y="87" text-anchor="middle" fill="white" font-size="12">Appointments</text>
+<text x="110" y="190" font-size="35" font-weight="700">Book a</text><text x="110" y="230" font-size="35" font-weight="700">lab test.</text>
+<path d="M112 258H329M112 271H287" stroke="#abc4ce" stroke-width="5" stroke-linecap="round"/>
+<rect x="110" y="299" width="151" height="40" rx="9" fill="#087a78"/>
+<text x="185" y="325" fill="white" text-anchor="middle" font-size="15">Choose a test</text>
+</g>
+<circle cx="488" cy="251" r="105" fill="#d6f5f6"/>
+<g transform="translate(489 242) rotate(20)">
+ <path d="M-33-65H33V63a33 33 0 0 1-66 0Z" fill="#fff" stroke="#4bacbc" stroke-width="4"/>
+ <path d="M-26-4Q0-16 26-4V64a26 26 0 0 1-52 0Z" fill="url(#tube)"/>
+ <rect x="-42" y="-82" width="84" height="31" rx="7" fill="#006877"/>
+ <path d="M-30-75v16m10-16v16m10-16v16M0-75v16m10-16v16m10-16v16m10-16v16" stroke="#009caa" stroke-width="4"/>
+ <path d="M13 21h14M17 32h10M13 43h14M17 54h10M13 65h14" stroke="white" stroke-width="3"/>
+</g>
+<g fill="#71c9c8"><circle cx="411" cy="191" r="11"/><circle cx="436" cy="160" r="5"/><circle cx="554" cy="306" r="6"/></g>
+</svg>

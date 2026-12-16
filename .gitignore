@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+.vercel/
+node_modules/
+*.zip
+Asim-Ayaz-Preview.html
+__pycache__/
+*.pyc
+
