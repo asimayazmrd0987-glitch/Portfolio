@@ -37,7 +37,7 @@ After deploying, check the production domain in a signed-out window. Test the PD
 
 | File | What to change |
 | --- | --- |
-| `index.html` | Bio, availability, skills, contact links, metadata and seven project entries |
+| `index.html` | Bio, availability, skills, contact links, metadata and six project entries |
 | `styles.css` | Layout, color variables, typography, portrait treatment and responsive breakpoints |
 | `site.js` | Navigation, project dialogs, terminal shortcuts, local time and clipboard behavior |
 | `assets/work/` | Seven original SVG illustrations for the projects. These are illustrative previews. |

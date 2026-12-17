@@ -83,8 +83,6 @@ for project in [
      'Built a cross-platform shell with command history, a file logger and session statistics. Packaged it in a multi-stage Docker build to separate compilation from the runtime image.',github+'/Projects_in_CPP'),
     ('Web Linux','React / TypeScript / Vite',
      'Created an Ubuntu-style desktop in the browser with a window manager, simulated file system, terminal and more than 30 built-in apps. Implemented a boot sequence and keyboard window switching.', 'https://web-linux-delta.vercel.app/'),
-    ('DevOps Dojo','JavaScript / Vercel',
-     'Built browser tools to generate Dockerfiles and HTTP security headers, giving developers configuration files they can review and adapt to each deployment.', 'https://dev-ops-dojo.vercel.app/'),
     ('MathVerse','JavaScript / Canvas',
      'Developed 30 interactive labs for calculus, physics, linear algebra and algorithms. Added English and Urdu lessons, worked examples and an offline edition for classrooms.', 'https://mathverse-linux3.vercel.app/'),
     ('Kuwait Diagnostic Laboratory','Client website / Vercel',

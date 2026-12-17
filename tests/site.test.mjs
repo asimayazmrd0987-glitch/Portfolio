@@ -27,9 +27,9 @@ test('Local images, scripts, styles, fonts and PDF are present',()=>{
   assert.ok(get('assets/asim.png').includes('PNG'));
   new Script(get('site.js'));
 });
-test('Each of the seven projects has its own title, cover, details and link',()=>{
+test('Each of the six projects has its own title, cover, details and link',()=>{
   const cards=[...page.matchAll(/<article class="project"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length,7);
+  assert.equal(cards.length,6);
   for(const [,html] of cards){
     assert.match(html,/<h3>[^<]+<\/h3>/);
     assert.match(html,/assets\/work\/\w+\.svg/);
@@ -59,7 +59,7 @@ test('Standalone preview embeds every required local file',()=>{
     assert.match(standalone,/download="Asim-Ayaz-Resume.pdf"/);
     assert.ok(standalone.includes(get('site.js')));
     assert.equal((standalone.match(/data:font\/woff;base64/g)||[]).length,3);
-    assert.equal((standalone.match(/data:image\/svg\+xml;base64/g)||[]).length,9);
+    assert.equal((standalone.match(/data:image\/svg\+xml;base64/g)||[]).length,8);
     assert.match(standalone,/data:application\/pdf;base64/);
   } finally {rmSync(temp,{recursive:true,force:true})}
 });
