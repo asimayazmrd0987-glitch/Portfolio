@@ -9,16 +9,16 @@ const files = readdirSync("dist", { recursive: true }).filter((f) =>
   f.endsWith(".html"),
 );
 const home = read("index.html");
-test("nine case studies and seven articles have unique addresses", () => {
-  assert.equal(projects.length, 9);
+test("ten case studies and seven articles have unique addresses", () => {
+  assert.equal(projects.length, 10);
   assert.equal(notes.length, 7);
-  assert.equal(files.length, 18);
+  assert.equal(files.length, 19);
   for (const p of projects)
     assert.ok(
       read("projects/" + p.id + "/index.html").includes('id="architecture"'),
     );
   for (const n of notes) assert.ok(home.includes("/notes/" + n.id + "/"));
-  assert.equal((read("sitemap.xml").match(/<loc>/g) || []).length, 17);
+  assert.equal((read("sitemap.xml").match(/<loc>/g) || []).length, 18);
   assert.doesNotMatch(read("sitemap.xml"), /404.html/);
 });
 test("all local links, assets and in-page fragments resolve", () => {
@@ -56,9 +56,14 @@ test("structured data, résumé and share preview", () => {
     /dev-ops-dojo|Kuwait-Diagnostic-Laboratory-Website/,
   );
 });
-test("static fallback contains navigation, videos and project links", () => {
-  assert.equal((home.match(/data-video="/g) || []).length, 2);
-  assert.equal((home.match(/class="project"/g) || []).length, 9);
+test("homepage omits tutorials and keeps the project catalog", () => {
+  assert.doesNotMatch(
+    home,
+    /id="tutorials"|data-video=|Video tutorials|youtube-nocookie/,
+  );
+  assert.match(read("notes/ollama/index.html"), /data-video=/);
+  assert.match(home, /youtube.com\/channel/);
+  assert.equal((home.match(/class="project"/g) || []).length, 10);
   assert.ok(home.includes("mailto:"));
 });
 test("dashboard copes with an offline API", async (t) => {
@@ -102,4 +107,20 @@ test("history, HTTP checks and real run states are distinguished", async (t) => 
   assert.equal(math.code, 200);
   assert.equal(math.count, 1);
   assert.equal(math.passed, 0);
+});
+
+test("featured projects and final three follow the requested order", () => {
+  const names = [
+    ...home.matchAll(/<article class="project" id="project-([^"]+)"/g),
+  ].map((m) => m[1]);
+  assert.deepEqual(names.slice(0, 3), ["linux", "math", "phishguard"]);
+  assert.deepEqual(names.slice(-3), ["quotevault", "cafe", "shell"]);
+  assert.deepEqual(
+    names,
+    projects.map((p) => p.id),
+  );
+  for (const p of projects.slice(0, 3)) {
+    assert.ok(p.links.some(([, url]) => url.includes(".vercel.app/")));
+    assert.ok(p.links.some(([, url]) => url.startsWith("https://github.com/")));
+  }
 });

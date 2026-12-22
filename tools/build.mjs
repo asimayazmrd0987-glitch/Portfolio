@@ -44,7 +44,7 @@ const person = {
 };
 const metadata = {
   projects: projects.map((p) => [p.id, p.name]),
-  build: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "7.0.0",
+  build: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || "7.1.0",
   date: new Date().toISOString(),
   environment: process.env.VERCEL_ENV || "local",
 };
@@ -96,17 +96,22 @@ const link = ([label, url], i) =>
 const art = (p, lazy = true) =>
   `<div class="art"><img src="/assets/work/${p.id}.${p.id === "math" ? "webp" : "svg"}" width="720" height="440" alt="" ${lazy ? 'loading="lazy"' : ""}></div>`;
 const cards = projects
-  .map(
-    (
-      p,
-    ) => `<article class="project" id="project-${p.id}" data-categories="${p.cats.join(" ")}">
-<a href="/projects/${p.id}/">${art(p)}<div class="project-label"><div><p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3></div><span class="detail" aria-hidden="true">↗</span></div></a>
-<p class="tools">${esc(p.tech)}</p><div class="quick"><a href="/projects/${p.id}/">Case study →</a><a href="${esc(p.links[0][1])}">${esc(p.links[0][0])} ↗</a></div></article>`,
-  )
+  .map((p, index) => {
+    const actions = index < 3 ? p.links : p.links.slice(0, 1);
+    const quickLinks = actions
+      .map(
+        ([title, url]) =>
+          `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(title)} for ${esc(p.name)}">${esc(title)} ↗</a>`,
+      )
+      .join("");
+    return `<article class="project" id="project-${p.id}" data-categories="${p.cats.join(" ")}">
+<a href="/projects/${p.id}/" aria-label="Read the ${esc(p.name)} case study">${art(p)}<div class="project-label"><div><p class="kind">${esc(p.kind)}</p><h3>${esc(p.name)}</h3></div><span class="detail" aria-hidden="true">→</span></div></a>
+<p class="tools">${esc(p.tech)}</p><div class="quick">${quickLinks}<a href="/projects/${p.id}/" aria-label="${esc(p.name)} case study">Case study →</a></div></article>`;
+  })
   .join("\n");
 const work = `<section class="section work" id="projects" aria-labelledby="work-title"><div class="wrap">
 <div class="section-heading"><h2 id="work-title"><b>Selected projects</b><span>.</span></h2>
-<button class="text-button" id="all" aria-expanded="false" aria-controls="project-grid" hidden>View all (9)</button></div>
+<button class="text-button" id="all" aria-expanded="false" aria-controls="project-grid" hidden>View all (${projects.length})</button></div>
 <div class="filters" hidden role="group" aria-label="Filter projects">${["All", "DevOps", "Cloud", "Security", "Systems", "Web"].map((cat) => `<button data-cat="${cat}" aria-pressed="false">${cat === "Web" ? "Web Development" : cat}</button>`).join("")}</div>
 <div class="projects-grid" id="project-grid">${cards}</div></div></section>`;
 const noteList = `<section class="section" id="notes"><div class="wrap"><h2>Engineering notes<span>.</span></h2>
@@ -115,17 +120,11 @@ function video([id, title, description]) {
   return `<article class="video"><div class="player"><a class="play" href="https://www.youtube.com/watch?v=${id}" data-video="${id}" aria-label="Play ${esc(title)}"><img src="/assets/${id}.webp" width="920" height="518" loading="lazy" alt=""><span aria-hidden="true">▶</span></a></div>
  <h3>${esc(title)}</h3><p>${esc(description)}</p><a class="watch" href="https://www.youtube.com/watch?v=${id}">Watch on YouTube ↗</a></article>`;
 }
-const tutorials = `<section class="section" id="tutorials"><div class="wrap"><h2>Video tutorials<span>.</span></h2><div class="videos">${videos.map(video).join("")}</div></div></section>`;
 page(
   "/",
   "Asim Ayaz — DevOps & Cloud Engineering",
   "CS student at UET Mardan building Linux tools and containerized applications. Explore Docker, Kubernetes, CI and security projects.",
-  source("intro") +
-    work +
-    source("status") +
-    source("about") +
-    noteList +
-    tutorials,
+  source("intro") + work + source("status") + source("about") + noteList,
 );
 const code = (value) => (value ? `<pre><code>${esc(value)}</code></pre>` : "");
 function results() {
@@ -156,7 +155,7 @@ for (const [i, p] of projects.entries()) {
     `<article class="wrap story">
  <a class="back" href="/#projects">← Projects</a>
  <div class="story-top"><div><p class="micro">${esc(p.kind)}</p><h1>${esc(p.name)}<span>.</span></h1><p class="lead">${esc(p.intro)}</p>
- <p class="technologies">${esc(p.tech)}</p><div class="links">${p.links.map(link).join("")}<a class="button" href="#architecture">Architecture ↓</a></div></div>${art(p, false)}</div>
+ <p class="technologies">${esc(p.tech)}</p><div class="links">${p.links.map(link).join("")}<a class="button" href="#architecture">Architecture ↓</a></div>${p.id === "phishguard" ? '<p class="project-note">The deployment may ask you to sign in to Vercel. The public GitHub repository includes examples and instructions for running PhishGuard locally.</p>' : ""}</div>${art(p, false)}</div>
  <div class="flow" id="architecture"><h2>How it works<span>.</span></h2><ol>${p.flow.map((x) => "<li>" + esc(x) + "</li>").join("")}</ol></div>
  <div class="copy"><h2>The problem</h2><p>${esc(p.problem)}</p><h2>What I built</h2><p>${esc(p.decision)}</p>
  <h2>Result</h2><p>${esc(p.result)}</p>${p.id === "quotevault" ? results() : ""}<h2>Try it</h2><p>${esc(p.verify)}</p>${code(p.code)}

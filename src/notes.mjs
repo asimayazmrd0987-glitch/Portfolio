@@ -5,11 +5,6 @@ export const videos = [
     "Run AI locally with Ollama and Gemma 3",
     "Set up a local model on Windows and use it offline after the download.",
   ],
-  [
-    "iYct5-G6c0U",
-    "Building a voice assistant for Windows",
-    "A walkthrough of voice commands, system monitoring and hand gestures.",
-  ],
 ];
 export const notes = [
   {

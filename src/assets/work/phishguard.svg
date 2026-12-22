@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+  <title>PhishGuard message screening</title>
+  <defs>
+    <radialGradient id="canvas"><stop stop-color="#703427"/><stop offset="1" stop-color="#24151b"/></radialGradient>
+    <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#fff4dc"/><stop offset="1" stop-color="#fed7b4"/></linearGradient>
+    <linearGradient id="mail" x2="0" y2="1"><stop stop-color="#ff9852"/><stop offset="1" stop-color="#ec4a23"/></linearGradient>
+    <linearGradient id="shield" x2=".9" y2="1"><stop stop-color="#472831"/><stop offset="1" stop-color="#17131b"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffa86a" opacity=".28"/></pattern>
+  </defs>
+  <rect width="720" height="440" fill="url(#canvas)"/><rect width="720" height="440" fill="url(#dots)"/>
+  <g fill="none" stroke="#ff9b69" opacity=".42"><circle cx="358" cy="227" r="197" stroke-dasharray="3 8"/><circle cx="358" cy="227" r="172"/>
+    <path d="M0 265h82l40-40h57m353-68h52l45-45h91M0 143h116l44 44h42m351 91h167" stroke-width="2"/>
+  </g>
+  <g fill="#ffae77"><circle cx="82" cy="265" r="5"/><circle cx="116" cy="143" r="5"/><circle cx="629" cy="112" r="5"/><circle cx="620" cy="278" r="5"/></g>
+  <g transform="rotate(-7 325 226)">
+    <path d="M150 184 311 68q14-10 28 0l161 116v147H150Z" fill="#98341c" stroke="#ff945f" stroke-width="3"/>
+    <rect x="184" y="97" width="282" height="210" rx="17" fill="url(#sheet)"/>
+    <circle cx="225" cy="137" r="17" fill="#ff6a2e"/>
+    <path d="M260 137h88m-138 43h228m-228 27h157" stroke="#754235" stroke-width="11" stroke-linecap="round"/>
+    <path d="M150 184l175 104 175-104v153q0 20-20 20H170q-20 0-20-20Z" fill="url(#mail)" stroke="#ffb380" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M156 350 308 243q17-12 34 0l152 107q-4 7-17 7H173q-13 0-17-7Z" fill="#ff7941" stroke="#ffb081" stroke-width="3"/>
+  </g>
+  <path d="M487 166q40 28 93 34v61q0 78-93 123-93-45-93-123v-61q53-6 93-34Z" fill="url(#shield)" stroke="#ffc798" stroke-width="6"/>
+  <path d="M487 185q35 21 76 28v48q0 63-76 104-76-41-76-104v-48q41-7 76-28Z" fill="none" stroke="#ff7843" stroke-width="2"/>
+  <path d="M487 236v44" stroke="#ff9852" stroke-width="16" stroke-linecap="round"/><circle cx="487" cy="308" r="9" fill="#ff9852"/>
+</svg>

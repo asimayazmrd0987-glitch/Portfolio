@@ -5,6 +5,164 @@ export const project = repo + "/tree/main/";
 export const file = repo + "/blob/main/";
 export const projects = [
   {
+    id: "linux",
+    name: "Web Linux",
+    kind: "Ubuntu desktop simulation",
+    cats: ["Systems", "Web"],
+    tech: "React · TypeScript · Vite",
+    intro:
+      "An interactive desktop with a terminal, a simulated file system and more than 30 built-in apps, all inside a browser.",
+    flow: ["User input", "Window manager", "Focus state", "Desktop"],
+    problem:
+      "Keyboard shortcuts and clicks on the dock should agree on which window is active, even after minimizing and restoring it.",
+    decision:
+      "I used one window manager to track stacking order, visibility and focus. The dock and keyboard shortcuts read from the same state.",
+    result:
+      "The desktop can model a boot sequence and let visitors explore Linux-style interactions without installing a virtual machine. Commands stay inside the simulation.",
+    verify:
+      "Open two apps, minimize one and reopen it from the dock. Compare the focused window with the active indicator.",
+    links: [
+      ["Live demo", "https://web-linux-delta.vercel.app/"],
+      ["Source code", git + "/Web_Linux"],
+    ],
+  },
+  {
+    id: "math",
+    name: "MathVerse",
+    kind: "Interactive STEM playground",
+    cats: ["Web"],
+    tech: "JavaScript · Canvas · Numerical methods",
+    intro:
+      "An English and Urdu learning workspace with interactive math, physics and computing labs.",
+    flow: ["Parameters", "Calculation", "Plot", "Worked example"],
+    problem:
+      "I wanted to see what an integral accumulates as a point travels along a curve, especially when the curve bends through three dimensions.",
+    decision:
+      "I paired interactive plots with worked examples and quizzes. A single-file classroom edition makes the lessons usable with limited internet access.",
+    result:
+      "In the line integral lab, moving the point changes both its position and the accumulated value. The same approach connects graphical and numerical views in other lessons.",
+    verify:
+      "Choose a line integral, move the point a short distance and compare the change in the total with the same movement later on the path.",
+    links: [
+      ["Live demo", "https://mathverse-linux3.vercel.app/"],
+      ["Source code", git + "/MathVerse"],
+    ],
+  },
+  {
+    id: "phishguard",
+    name: "PhishGuard",
+    kind: "Phishing risk analyzer",
+    cats: ["Security", "Web"],
+    tech: "Python · Pyodide · Graphs",
+    intro:
+      "A tool that helps people check suspicious links, messages and emails. Each report explains which details raised the risk score.",
+    flow: ["Message", "Local checks", "Risk score", "Report"],
+    problem:
+      "A message can look convincing even when the sender and destination disagree. I wanted people to see the warning signs behind a score and decide what to verify.",
+    decision:
+      "I run the Python checks locally in a browser worker using Pyodide. The scanner reads the submitted text without opening its links. A max-heap ranks batch results, and the DSA Lab turns the findings into a graph.",
+    result:
+      "The report shows how much each finding contributes to the score. In the lab, visitors can step through breadth-first and depth-first traversal to see how a queue and a stack change the order of visits. A score is a prompt to investigate, not a verdict.",
+    verify:
+      "Compare the built-in Bank alert and Campus update examples. Open each report and find the rules that account for the difference. In DSA Lab, switch between BFS and DFS and follow the highlighted nodes.",
+    links: [
+      ["Source code", git + "/PhishGuard"],
+      ["Vercel demo", "https://phishguard-linux3.vercel.app/"],
+    ],
+  },
+  {
+    id: "graph",
+    name: "Attack Path Visualizer",
+    kind: "Defensive security visualization",
+    cats: ["Security", "Web"],
+    tech: "React · Vite · Graphs",
+    intro:
+      "A visual review tool for defenders working through a set of reported security findings.",
+    flow: ["JSON report", "Graph", "Review", "Remediation"],
+    problem:
+      "A long list of findings hides dependencies. Fixing one issue can change which other issues need attention.",
+    decision:
+      "I separated the visualization from the reporting tool using a JSON input format. A layered graph shows relationships between the supplied findings.",
+    result:
+      "A reviewer can mark a finding resolved and see the effect on the graph. Scores guide human review and do not establish actual risk.",
+    verify:
+      "Use sample or anonymized data. Pick a shared dependency and compare the connected items before and after marking it resolved.",
+    links: [
+      ["Live demo", "https://attack-path-visualizer.vercel.app/"],
+      ["Source code", git + "/Attack-Path-Visualizer"],
+    ],
+  },
+  {
+    id: "synapse",
+    name: "Synapse",
+    kind: "Multi-service delivery",
+    cats: ["DevOps", "Cloud", "Web"],
+    tech: "Docker Compose · Jenkins · PostgreSQL",
+    intro:
+      "A frontend, backend and database with a shared Compose configuration and a Jenkins pipeline.",
+    flow: ["Frontend", "Backend", "PostgreSQL"],
+    problem:
+      "Starting a multi-service app by hand makes it easy to miss a dependency or use the wrong environment setting.",
+    decision:
+      "I kept the frontend and backend in separate directories and described how they run together in Compose. The Jenkinsfile keeps the pipeline definition beside the code.",
+    result:
+      "The repository includes the service configuration and screenshots of the local setup. A reviewer can trace the build steps without access to my Jenkins instance.",
+    verify:
+      "Read the Jenkinsfile alongside the Compose services. From the Synapse directory, list the services and check their status after starting a local test instance.",
+    code: "docker compose config --services\ndocker compose ps",
+    links: [
+      ["Source code", project + "Synapse"],
+      ["Jenkinsfile", file + "Synapse/Jenkinsfile"],
+      ["Compose file", file + "Synapse/docker-compose.yaml"],
+    ],
+  },
+  {
+    id: "lab",
+    name: "Kuwait Diagnostic Laboratory",
+    kind: "Client website",
+    cats: ["Web", "Security"],
+    tech: "HTML · JavaScript · Vercel",
+    intro:
+      "A mobile appointment request flow for a diagnostic laboratory, with a review step before the WhatsApp handoff.",
+    flow: ["Form", "Validation", "Review", "WhatsApp"],
+    problem:
+      "Visitors needed to check their appointment details before switching from the website to a messaging app.",
+    decision:
+      "I split the form into short steps and added validation before opening the message. I also investigated a deployment issue by comparing the browser console with the response headers.",
+    result:
+      "I moved the relevant content security policy into the Vercel configuration. Visitors can review a request before deciding to send it.",
+    verify:
+      "Explore the booking flow without entering personal medical information or submitting a request.",
+    links: [
+      [
+        "Visit website",
+        "https://kuwait-diagnostic-laboratory-websit.vercel.app/",
+      ],
+    ],
+  },
+  {
+    id: "api",
+    name: "API Sisyphus",
+    kind: "In-browser API client",
+    cats: ["Web", "Systems"],
+    tech: "JavaScript · Fetch API · CSS",
+    intro:
+      "A browser client for editing HTTP requests and inspecting responses without installing a desktop tool.",
+    flow: ["Request editor", "Fetch", "Response", "Inspector"],
+    problem:
+      "When debugging an integration, I often need to repeat one request with a small change and compare the result.",
+    decision:
+      "I wrapped the browser Fetch API in a small editor for methods, headers and request bodies. Response details are displayed together.",
+    result:
+      "The client supports quick comparisons within browser cross-origin rules. A blocked request and a server error need different troubleshooting steps.",
+    verify:
+      "Try a public test endpoint that allows browser requests. Compare its response headers and body. Keep credentials and private data out of the demo.",
+    links: [
+      ["Live demo", "https://api-sisyphus.vercel.app/"],
+      ["Source code", git + "/API-Sisyphus"],
+    ],
+  },
+  {
     id: "quotevault",
     name: "QuoteVault",
     kind: "Containerized web application",
@@ -82,139 +240,6 @@ export const projects = [
         git + "/Projects_in_CPP/tree/main/C%2B%2B%20Projects",
       ],
       ["Design notes", "/notes/command-pattern/"],
-    ],
-  },
-  {
-    id: "graph",
-    name: "Attack Path Visualizer",
-    kind: "Defensive security visualization",
-    cats: ["Security", "Web"],
-    tech: "React · Vite · Graphs",
-    intro:
-      "A visual review tool for defenders working through a set of reported security findings.",
-    flow: ["JSON report", "Graph", "Review", "Remediation"],
-    problem:
-      "A long list of findings hides dependencies. Fixing one issue can change which other issues need attention.",
-    decision:
-      "I separated the visualization from the reporting tool using a JSON input format. A layered graph shows relationships between the supplied findings.",
-    result:
-      "A reviewer can mark a finding resolved and see the effect on the graph. Scores guide human review and do not establish actual risk.",
-    verify:
-      "Use sample or anonymized data. Pick a shared dependency and compare the connected items before and after marking it resolved.",
-    links: [
-      ["Live demo", "https://attack-path-visualizer.vercel.app/"],
-      ["Source code", git + "/Attack-Path-Visualizer"],
-    ],
-  },
-  {
-    id: "linux",
-    name: "Web Linux",
-    kind: "Ubuntu desktop simulation",
-    cats: ["Systems", "Web"],
-    tech: "React · TypeScript · Vite",
-    intro:
-      "An interactive desktop with a terminal, a simulated file system and more than 30 built-in apps, all inside a browser.",
-    flow: ["User input", "Window manager", "Focus state", "Desktop"],
-    problem:
-      "Keyboard shortcuts and clicks on the dock should agree on which window is active, even after minimizing and restoring it.",
-    decision:
-      "I used one window manager to track stacking order, visibility and focus. The dock and keyboard shortcuts read from the same state.",
-    result:
-      "The desktop can model a boot sequence and let visitors explore Linux-style interactions without installing a virtual machine. Commands stay inside the simulation.",
-    verify:
-      "Open two apps, minimize one and reopen it from the dock. Compare the focused window with the active indicator.",
-    links: [
-      ["Live demo", "https://web-linux-delta.vercel.app/"],
-      ["Source code", git + "/Web_Linux"],
-    ],
-  },
-  {
-    id: "math",
-    name: "MathVerse",
-    kind: "Interactive STEM playground",
-    cats: ["Web"],
-    tech: "JavaScript · Canvas · Numerical methods",
-    intro:
-      "An English and Urdu learning workspace with interactive math, physics and computing labs.",
-    flow: ["Parameters", "Calculation", "Plot", "Worked example"],
-    problem:
-      "I wanted to see what an integral accumulates as a point travels along a curve, especially when the curve bends through three dimensions.",
-    decision:
-      "I paired interactive plots with worked examples and quizzes. A single-file classroom edition makes the lessons usable with limited internet access.",
-    result:
-      "In the line integral lab, moving the point changes both its position and the accumulated value. The same approach connects graphical and numerical views in other lessons.",
-    verify:
-      "Choose a line integral, move the point a short distance and compare the change in the total with the same movement later on the path.",
-    links: [["Live demo", "https://mathverse-linux3.vercel.app/"]],
-  },
-  {
-    id: "synapse",
-    name: "Synapse",
-    kind: "Multi-service delivery",
-    cats: ["DevOps", "Cloud", "Web"],
-    tech: "Docker Compose · Jenkins · PostgreSQL",
-    intro:
-      "A frontend, backend and database with a shared Compose configuration and a Jenkins pipeline.",
-    flow: ["Frontend", "Backend", "PostgreSQL"],
-    problem:
-      "Starting a multi-service app by hand makes it easy to miss a dependency or use the wrong environment setting.",
-    decision:
-      "I kept the frontend and backend in separate directories and described how they run together in Compose. The Jenkinsfile keeps the pipeline definition beside the code.",
-    result:
-      "The repository includes the service configuration and screenshots of the local setup. A reviewer can trace the build steps without access to my Jenkins instance.",
-    verify:
-      "Read the Jenkinsfile alongside the Compose services. From the Synapse directory, list the services and check their status after starting a local test instance.",
-    code: "docker compose config --services\ndocker compose ps",
-    links: [
-      ["Source code", project + "Synapse"],
-      ["Jenkinsfile", file + "Synapse/Jenkinsfile"],
-      ["Compose file", file + "Synapse/docker-compose.yaml"],
-    ],
-  },
-  {
-    id: "lab",
-    name: "Kuwait Diagnostic Laboratory",
-    kind: "Client website",
-    cats: ["Web", "Security"],
-    tech: "HTML · JavaScript · Vercel",
-    intro:
-      "A mobile appointment request flow for a diagnostic laboratory, with a review step before the WhatsApp handoff.",
-    flow: ["Form", "Validation", "Review", "WhatsApp"],
-    problem:
-      "Visitors needed to check their appointment details before switching from the website to a messaging app.",
-    decision:
-      "I split the form into short steps and added validation before opening the message. I also investigated a deployment issue by comparing the browser console with the response headers.",
-    result:
-      "I moved the relevant content security policy into the Vercel configuration. Visitors can review a request before deciding to send it.",
-    verify:
-      "Explore the booking flow without entering personal medical information or submitting a request.",
-    links: [
-      [
-        "Visit website",
-        "https://kuwait-diagnostic-laboratory-websit.vercel.app/",
-      ],
-    ],
-  },
-  {
-    id: "api",
-    name: "API Sisyphus",
-    kind: "In-browser API client",
-    cats: ["Web", "Systems"],
-    tech: "JavaScript · Fetch API · CSS",
-    intro:
-      "A browser client for editing HTTP requests and inspecting responses without installing a desktop tool.",
-    flow: ["Request editor", "Fetch", "Response", "Inspector"],
-    problem:
-      "When debugging an integration, I often need to repeat one request with a small change and compare the result.",
-    decision:
-      "I wrapped the browser Fetch API in a small editor for methods, headers and request bodies. Response details are displayed together.",
-    result:
-      "The client supports quick comparisons within browser cross-origin rules. A blocked request and a server error need different troubleshooting steps.",
-    verify:
-      "Try a public test endpoint that allows browser requests. Compare its response headers and body. Keep credentials and private data out of the demo.",
-    links: [
-      ["Live demo", "https://api-sisyphus.vercel.app/"],
-      ["Source code", git + "/API-Sisyphus"],
     ],
   },
 ];

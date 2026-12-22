@@ -1233,7 +1233,6 @@ h2 b {
 .dashboard,
 .reading a,
 .flow ol,
-.videos,
 .story-top {
   display: flex;
   align-items: center;
@@ -1288,7 +1287,6 @@ h2 b {
   text-decoration: underline;
 }
 .dashboard,
-.videos,
 .story-top,
 .reading {
   display: grid;
@@ -1353,7 +1351,6 @@ h2 b {
   padding: 10px 0;
 }
 .reading,
-.videos,
 .story-top {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 36px;
@@ -1404,12 +1401,6 @@ h2 b {
     radial-gradient(ellipse at 50% 140%, #ad401e88, transparent 70%),
     repeating-linear-gradient(45deg, #ffffff06 0 1px, transparent 1px 9px),
     #151416;
-}
-.video:nth-child(2) .play {
-  background:
-    radial-gradient(ellipse at 50% 120%, #424cc398, transparent 65%),
-    radial-gradient(#ffffff19 1px, transparent 1px) center/12px 12px,
-    #111527;
 }
 .play span {
   background: var(--accent);
@@ -1628,7 +1619,6 @@ code {
   }
 }
 @media (max-width: 680px) {
-  .videos,
   .dashboard {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1748,5 +1738,105 @@ code {
   .flow li {
     padding-inline: 12px;
     font-size: 0.87rem;
+  }
+}
+
+/* Each featured project picks up the color of its own illustration. */
+#project-linux {
+  --project-color: #c0a2ff;
+}
+#project-math {
+  --project-color: #66dfca;
+}
+#project-phishguard {
+  --project-color: #ff9968;
+}
+.project .kind,
+.project .quick a:first-child {
+  color: var(--project-color, #ff946f);
+}
+.project .quick a:last-child {
+  color: #c2c5ce;
+}
+.project > a:is(:hover, :focus-visible) .detail {
+  background: var(--project-color, var(--accent));
+  border-color: transparent;
+}
+.project .quick {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+.project .quick a {
+  white-space: nowrap;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+}
+.project .tools {
+  margin: 8px 0 12px;
+}
+.project .art img {
+  aspect-ratio: 18/11;
+  object-fit: cover;
+}
+.project-note {
+  font-size: 0.93rem;
+  color: #b4b8c4;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+@media (min-width: 1100px) {
+  /* Three large featured cards, four compact cards, three large engineering cards. */
+  .projects-grid.complete {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 50px;
+  }
+  .complete .project {
+    grid-column: span 4;
+  }
+  .complete .project:nth-child(n + 4):nth-child(-n + 7) {
+    grid-column: span 3;
+  }
+  .complete .project:nth-child(n + 4):nth-child(-n + 7) h3 {
+    font-size: 1.23rem;
+  }
+  .complete .project:nth-child(n + 4):nth-child(-n + 7) .kind {
+    font-size: 0.75rem;
+  }
+}
+@media (min-width: 861px) and (max-width: 1099px) {
+  .projects-grid.complete {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 591px) and (max-width: 860px) {
+  #all[aria-expanded="false"] {
+    align-self: center;
+  }
+  .work:has(#all[aria-expanded="false"]) .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 15px;
+  }
+  .work:has(#all[aria-expanded="false"]) .detail {
+    display: none;
+  }
+  .work:has(#all[aria-expanded="false"]) .kind {
+    min-height: 3.1em;
+  }
+  .work:has(#all[aria-expanded="false"]) .quick {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+}
+@media (max-width: 590px) {
+  .project .quick {
+    gap: 2px 14px;
+  }
+  .project .quick a {
+    padding: 10px 0;
   }
 }

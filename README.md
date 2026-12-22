@@ -1,6 +1,6 @@
-# Asim Ayaz · Portfolio 7.0
+# Asim Ayaz · Portfolio 7.1
 
-A responsive DevOps portfolio with nine project case studies, seven engineering notes, a read-only status dashboard, two ClickLytics videos and an interactive terminal. The design keeps the original DM fonts, portrait, orange orbit, AA mark and dark theme.
+A responsive DevOps portfolio with ten project case studies, seven engineering notes, a read-only status dashboard, project filters and an interactive terminal. The design keeps the original DM fonts, portrait, orange orbit, AA mark and dark theme.
 
 **Start here.** Extract the ZIP. The folder containing `package.json` and `vercel.json` is the project root. Deploy this whole project, including `api/`, `src/` and `tools/`. The generated `dist/` folder alone cannot run the dashboard API. The site uses root-relative paths, so preview it over HTTP.
 
@@ -18,7 +18,7 @@ Open [localhost:4173](http://127.0.0.1:4173/). Stop the server with Ctrl+C. Rebu
 
 ## Upgrade your existing Vercel site
 
-1. Work in the GitHub repository already linked to your Vercel project. Save any uncommitted work before merging files. A branch such as `portfolio-v7` lets you review the preview first.
+1. Work in the GitHub repository already linked to your Vercel project. Save any uncommitted work before merging files. A branch such as `portfolio-v7-1` lets you review the preview first.
 2. Copy the **contents** of the extracted folder into the repository root. Keep its existing .git directory. Include hidden files, especially .github/workflows. Merge any unrelated local settings you want to keep. The old root homepage, styles and scripts are superseded by src/. Only dist/ is served as static content.
 3. Review the changed files. Remove obsolete personal documents from the repository if appropriate. Git history can still contain previous files. Stage only the portfolio files you intend to publish.
 4. In Vercel, keep the existing project and production domain. Select **Other** as the framework, use the folder with package.json as the root, and use **Node.js 22 or 24**. Remove conflicting dashboard overrides. The included vercel.json builds with **npm run build** and publishes **dist**. No environment variable is required for the base site.
@@ -28,7 +28,7 @@ Example commands for a branch in the existing clone, starting before copying fil
 
 ```sh
 git status
-git switch -c portfolio-v7
+git switch -c portfolio-v7-1
 ```
 
 After copying and reviewing the files:
@@ -38,8 +38,8 @@ npm test
 git add src tools api tests .github/workflows .gitignore .gitattributes .vercelignore .dockerignore
 git add package.json package-lock.json vercel.json Dockerfile README.md LICENSE lighthouserc.json originals
 git diff --cached --stat
-git commit -m "Publish portfolio 7 with engineering case studies and status dashboard"
-git push -u origin portfolio-v7
+git commit -m "Feature Web Linux, MathVerse and PhishGuard and remove the tutorial section"
+git push -u origin portfolio-v7-1
 ```
 
 If you use GitHub Desktop, the same branch and commit process works through its interface. Original artwork under originals/ is provided for regeneration. Review the original portrait before committing it to a public repository. Deployments only need the optimized assets under src/assets.
@@ -49,7 +49,7 @@ If you use GitHub Desktop, the same branch and commit process works through its 
 - Visit the production domain while signed out. Check /, /projects/quotevault/, /notes/kubernetes/, /api/status, /robots.txt and /sitemap.xml. Try a missing URL to verify the 404 page.
 - Open the PDF and test its project links after production goes live. The PDF links use the production address, including in local previews.
 - Open the terminal and try `help`, `projects`, `open 2`, `git log`, `status`, `resume` and `theme`. Docker and Kubernetes commands are labeled simulations. The terminal never executes a system shell.
-- Test both ClickLytics players. YouTube loads only after a click. Direct links remain available if embedding is blocked. The X profile is retained from the previous site. Automated checks can receive 403 there.
+- There is no video tutorials section on the homepage. The Ollama note still includes its related video and the contact area keeps the YouTube channel link. The X profile is retained from the previous site. Automated checks can receive 403 there.
 - Check the public homepage headers with `curl.exe -I https://portfolio-linux3.vercel.app/` on Windows or `curl -I https://portfolio-linux3.vercel.app/` on Linux. The earlier address returned X-Robots-Tag noindex. A sitemap cannot override that header. Verify that the intended public domain is assigned to production. Vercel may apply noindex to generated URLs. Keep previews unindexed. If you choose a new domain, set SITE_URL and regenerate the PDF. See [Vercel response headers](https://vercel.com/docs/headers/response-headers) and [Google indexing guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
 
 ## Dashboard and optional services
@@ -69,9 +69,9 @@ For historical measurements, use a **public portfolio repository** with Actions 
 
 ## Project evidence and content
 
-- The featured work is QuoteVault, K8s Cafe and MyShell. The Cloud filter groups container and orchestration projects relevant to cloud learning. It makes no claim of a production AWS deployment.
-- Case studies link to the available public repositories, code files, manifests and live sites. The previous inaccessible laboratory repository and unavailable DevOps Dojo demo are excluded. Client work links only to the public site.
-- The updated one-page PDF uses the original education, experience and certification information. Dates, duties and results for internships were included only where supplied. Review the wording before applying. The project covers are illustrations. The video covers come from ClickLytics.
+- Web Linux, MathVerse and PhishGuard appear first. Expand the list to see all ten projects. QuoteVault, K8s Cafe and MyShell appear last. The order in src/projects.mjs also controls terminal numbering and case study navigation. The Cloud filter groups container and orchestration projects relevant to cloud learning. It makes no claim of a production AWS deployment.
+- Case studies link to the available public repositories, code files, manifests and live sites. PhishGuard’s deployment redirected signed-out visitors to Vercel login during verification. The card links to its public repository as well. To update the demo address, edit the PhishGuard links in src/projects.mjs and rebuild. The previous inaccessible laboratory repository and unavailable DevOps Dojo demo are excluded. Client work links only to the public site.
+- The updated one-page PDF uses the original education, experience and certification information. Dates, duties and results for internships were included only where supplied. Review the wording before applying. The project covers are illustrations. The embedded Ollama video belongs to ClickLytics.
 - Optional QuoteVault results appear only when you supply measurements. With your own QuoteVault container already running locally, run `node tools/measure-quotevault.mjs` to record image size and a memory sample. To add measured tests passed, pipeline duration and time to readiness, append those three numbers in order, with times in seconds. Review src/quotevault-results.json and rebuild. Delete that file to remove the snapshot. The helper only reads Docker metadata and statistics.
 - Update src/projects.mjs for cards and case studies, src/notes.mjs for articles and videos, src/*.html for page sections, src/styles.css for design and src/site.js for interactions. Update the terminal bio when changing your details. Edit tools/build.mjs for page templates, metadata and navigation between articles. Update test counts if you change the collection size.
 - The files under dist/ are generated. Changes there are overwritten on the next build.

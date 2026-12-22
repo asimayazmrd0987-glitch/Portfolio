@@ -103,6 +103,7 @@
     more.hidden = false;
     function filter(name) {
       const expanded = Boolean(name);
+      $("#project-grid").classList.toggle("complete", name === "All");
       cards.forEach((card, i) => {
         card.hidden = expanded
           ? name !== "All" && !card.dataset.categories.split(" ").includes(name)
@@ -399,7 +400,6 @@
       "notes",
       "status",
       "credentials",
-      "tutorials",
     ].includes(section);
     if (!target)
       return "Try open home, projects, about, skills, contact or a project number.";

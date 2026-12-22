@@ -18,16 +18,19 @@ with sync_playwright() as pw:
         page.evaluate('document.fonts.ready')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
         assert page.locator('.project:visible').count()==3
+        assert page.locator('.project:visible h3').all_text_contents()==['Web Linux','MathVerse','PhishGuard']
         if width<=860: page.click('#toggle')
         page.click('nav a[href="/#projects"]')
         page.click('#all')
-        assert page.locator('.project:visible').count()==9
-        for cat,count in {'Cloud':3,'Systems':3,'DevOps':4,'Web':6,'Security':2,'All':9}.items():
+        assert page.locator('.project:visible').count()==10
+        assert page.locator('.project:visible h3').all_text_contents()[-3:]==['QuoteVault','K8s Cafe','MyShell']
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for cat,count in {'Cloud':3,'Systems':3,'DevOps':4,'Web':7,'Security':3,'All':10}.items():
             page.click('[data-cat="'+cat+'"]')
             assert page.locator('.project:visible').count()==count,cat
         page.click('#all')
-        page.click('#project-quotevault>a')
-        page.wait_for_url('**/projects/quotevault/')
+        page.click('#project-phishguard>a')
+        page.wait_for_url('**/projects/phishguard/')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.click('.term-trigger')
         for command in ['projects','skills','theme','neofetch','status','git log','docker ps','kubectl get pods','certifications','experience','roadmap','whoami','help']:
@@ -39,12 +42,14 @@ with sync_playwright() as pw:
         assert page.input_value('#line')=='help'
         page.fill('#line','open 2')
         page.press('#line','Enter')
-        page.wait_for_url('**/projects/cafe/')
+        page.wait_for_url('**/projects/math/')
         page.click('.back')
         page.click('#refresh')
         page.wait_for_selector('#services .positive')
         assert '50.0%' in page.inner_text('#services')
-        page.click('.videos .play')
+        assert page.locator('#tutorials,.videos,[data-video]').count()==0
+        page.goto(url+'/notes/ollama/')
+        page.click('.video .play')
         page.wait_for_selector('.player iframe')
         if os.getenv('AXE'):
             page.goto(url+'/')
@@ -63,7 +68,7 @@ with sync_playwright() as pw:
     assert page.goto(url+'/unknown-page/').status==404
     nojs=browser.new_page(java_script_enabled=False)
     nojs.goto(url+'/')
-    assert nojs.locator('.project:visible').count()==9
+    assert nojs.locator('.project:visible').count()==10
     assert nojs.locator('.reading a').count()==7
     assert not errors,errors
     browser.close()

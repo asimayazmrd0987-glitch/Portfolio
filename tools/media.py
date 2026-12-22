@@ -13,7 +13,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     magick=os.getenv('MAGICK','convert')
     for name,source in [('work/math',tmp+'/math.png'),('asim','originals/asim.png')]:
         subprocess.run([magick,source,'-quality','90',str(out/(name+'.webp'))],check=True)
-    for video in ['iYct5-G6c0U','yf1MzV-Zhvg']:
+    for video in ['yf1MzV-Zhvg']:
         subprocess.run([magick,'originals/'+video+'.jpg','-resize','920','-quality','82',str(out/(video+'.webp'))],check=True)
     page.set_viewport_size({'width':1200,'height':630})
     page.goto('http://127.0.0.1:4173/')
