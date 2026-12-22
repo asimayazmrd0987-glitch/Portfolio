@@ -1,0 +1,13 @@
+{
+  "name": "asim-ayaz-portfolio",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "npm run build && node tools/server.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "links": "node tools/links.mjs"
+  }
+}

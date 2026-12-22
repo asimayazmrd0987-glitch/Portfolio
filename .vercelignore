@@ -1,9 +1,8 @@
-tools/
+originals/
 tests/
+.github/
+dist/
 README.md
 *.zip
-Asim-Ayaz-Preview.html
-Asim_Ayaz_Resume.pdf
-portfolio.webp
-profile.jpg
-
+tools/resume.py
+tools/media.py

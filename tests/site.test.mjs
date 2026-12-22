@@ -1,66 +1,105 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {readFileSync,existsSync,mkdtempSync,rmSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {fileURLToPath} from 'node:url';
-import {execFileSync} from 'node:child_process';
-import {Script} from 'node:vm';
-const base=new URL('../',import.meta.url);
-const get=p=>readFileSync(new URL(p,base),'utf8');
-const page=get('index.html'), css=get('styles.css');
-const ids=[...page.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-
-test('Each anchor, symbol, clip, label and accessibility control resolves',()=>{
-  assert.equal(ids.length,new Set(ids).size);
-  for(const [,id] of page.matchAll(/(?:href="#|aria-controls="|aria-labelledby="|for="|url\(#)([^")]+)/g)){
-    assert.ok(ids.includes(id),id);
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { projects } from "../src/projects.mjs";
+import { notes } from "../src/notes.mjs";
+import { snapshot } from "../api/status.js";
+const read = (f) => readFileSync("dist/" + f, "utf8");
+const files = readdirSync("dist", { recursive: true }).filter((f) =>
+  f.endsWith(".html"),
+);
+const home = read("index.html");
+test("nine case studies and seven articles have unique addresses", () => {
+  assert.equal(projects.length, 9);
+  assert.equal(notes.length, 7);
+  assert.equal(files.length, 18);
+  for (const p of projects)
+    assert.ok(
+      read("projects/" + p.id + "/index.html").includes('id="architecture"'),
+    );
+  for (const n of notes) assert.ok(home.includes("/notes/" + n.id + "/"));
+  assert.equal((read("sitemap.xml").match(/<loc>/g) || []).length, 17);
+  assert.doesNotMatch(read("sitemap.xml"), /404.html/);
+});
+test("all local links, assets and in-page fragments resolve", () => {
+  for (const f of files) {
+    const html = read(f);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, "duplicate id " + f);
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1);
+    for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^(https:|mailto:)/.test(target)) continue;
+      const url = new URL(target, "https://example.org/" + f);
+      const file =
+        url.pathname.slice(1) +
+        (url.pathname.endsWith("/") ? "index.html" : "");
+      assert.ok(existsSync("dist/" + file), f + " → " + target);
+      if (url.hash)
+        assert.ok(
+          read(file).includes('id="' + url.hash.slice(1) + '"'),
+          target,
+        );
+    }
   }
-  for(const id of ['home','projects','about','skills','contact'])assert.ok(ids.includes(id));
+  for (const [, path] of read("styles.css").matchAll(/url\("([^"]+)"\)/g))
+    assert.ok(existsSync("dist/" + path));
 });
-test('Local images, scripts, styles, fonts and PDF are present',()=>{
-  for(const [,path] of page.matchAll(/(?:src|href)="(?!#|https:|mailto:)([^"]+)"/g)){
-    assert.ok(existsSync(new URL(path,base)),path);
+test("structured data, résumé and share preview", () => {
+  for (const f of files) {
+    const ld = JSON.parse(read(f).match(/application\/ld\+json">([^<]+)/)[1]);
+    assert.ok(ld["@type"]);
   }
-  for(const [,path] of css.matchAll(/url\("([^"]+)"\)/g))assert.ok(existsSync(new URL(path,base)),path);
-  assert.ok(get('assets/Asim-Ayaz-Resume.pdf').startsWith('%PDF'));
-  assert.ok(get('assets/asim.png').includes('PNG'));
-  new Script(get('site.js'));
+  assert.ok(read("assets/Asim-Ayaz-Resume.pdf").startsWith("%PDF"));
+  assert.ok(existsSync("dist/assets/social.jpg"));
+  assert.doesNotMatch(
+    home,
+    /dev-ops-dojo|Kuwait-Diagnostic-Laboratory-Website/,
+  );
 });
-test('Each of the six projects has its own title, cover, details and link',()=>{
-  const cards=[...page.matchAll(/<article class="project"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length,6);
-  for(const [,html] of cards){
-    assert.match(html,/<h3>[^<]+<\/h3>/);
-    assert.match(html,/assets\/work\/\w+\.svg/);
-    assert.match(html,/class="project-body"/);
-    assert.match(html,/href="https:\/\//);
-    assert.ok(!html.includes('undefined'));
-  }
-  assert.ok(page.includes('href="https://mathverse-linux3.vercel.app/"'));
+test("static fallback contains navigation, videos and project links", () => {
+  assert.equal((home.match(/data-video="/g) || []).length, 2);
+  assert.equal((home.match(/class="project"/g) || []).length, 9);
+  assert.ok(home.includes("mailto:"));
 });
-test('No trackers, remote scripts or runtime data requests',()=>{
-  assert.doesNotMatch(page,/<(?:script|img|image) [^>]*(?:src|href)="https?:/);
-  assert.doesNotMatch(css,/@import|url\(["']?https?:/);
-  assert.doesNotMatch(get('site.js'),/\beval\(|\bfetch\(|\.innerHTML\s*=/);
+test("dashboard copes with an offline API", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => {
+    throw Error("offline");
+  });
+  const result = await snapshot();
+  assert.equal(result.run, null);
+  assert.equal(result.commits.length, 0);
+  assert.equal(result.services.length, 3);
+  assert.ok(result.services.every((s) => s.code === null && !s.count));
 });
-test('Vercel config uses a static project at the repository root',()=>{
-  const config=JSON.parse(get('vercel.json'));
-  assert.equal(config.framework,null);
-  assert.equal(config.outputDirectory,'.');
+test("history, HTTP checks and real run states are distinguished", async (t) => {
+  const key = process.env.MONITOR_REPO;
+  process.env.MONITOR_REPO = "test/portfolio";
+  t.after(() => {
+    if (key === undefined) delete process.env.MONITOR_REPO;
+    else process.env.MONITOR_REPO = key;
+  });
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (options.method === "HEAD") return new Response(null, { status: 200 });
+    if (url.includes("metrics.json"))
+      return Response.json({
+        samples: [
+          { at: new Date().toISOString(), codes: { MathVerse: 503 } },
+          { at: new Date(0).toISOString(), codes: { MathVerse: 200 } },
+        ],
+      });
+    if (url.includes("actions/runs"))
+      return Response.json({
+        workflow_runs: [{ id: 32, status: "completed", conclusion: "failure" }],
+      });
+    return Response.json([
+      { sha: "abc", commit: { message: "First line\nextra" } },
+    ]);
+  });
+  const result = await snapshot();
+  assert.equal(result.run.state, "failure");
+  assert.equal(result.commits[0].title, "First line");
+  const math = result.services.find((s) => s.name === "MathVerse");
+  assert.equal(math.code, 200);
+  assert.equal(math.count, 1);
+  assert.equal(math.passed, 0);
 });
-test('Standalone preview embeds every required local file',()=>{
-  const temp=mkdtempSync(join(tmpdir(),'asim-'));
-  try {
-    const dest=join(temp,'site.html');
-    execFileSync(process.execPath,[fileURLToPath(new URL('tools/preview.mjs',base)),dest]);
-    const standalone=readFileSync(dest,'utf8');
-    assert.doesNotMatch(standalone,/(?:src|href)="assets\/|<script src=|url\("assets\//);
-    assert.match(standalone,/download="Asim-Ayaz-Resume.pdf"/);
-    assert.ok(standalone.includes(get('site.js')));
-    assert.equal((standalone.match(/data:font\/woff;base64/g)||[]).length,3);
-    assert.equal((standalone.match(/data:image\/svg\+xml;base64/g)||[]).length,8);
-    assert.match(standalone,/data:application\/pdf;base64/);
-  } finally {rmSync(temp,{recursive:true,force:true})}
-});
-

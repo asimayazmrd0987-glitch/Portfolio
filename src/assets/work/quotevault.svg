@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440">
+ <defs>
+ <radialGradient id="bg"><stop stop-color="#81392b"/><stop offset="1" stop-color="#311616"/></radialGradient>
+ <linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#fff6df"/><stop offset="1" stop-color="#ffdbc4"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fbab7d" opacity=".45"/></pattern>
+ </defs>
+ <rect width="720" height="440" fill="url(#bg)"/><rect width="720" height="440" fill="url(#grid)"/>
+ <g fill="none" stroke="#fa8047" stroke-width="2" opacity=".65"><ellipse cx="360" cy="220" rx="314" ry="140" transform="rotate(-18 360 220)"/><circle cx="360" cy="220" r="191" stroke-dasharray="3 9"/></g>
+ <g transform="rotate(-7 360 220)">
+ <rect x="135" y="115" width="440" height="268" rx="20" fill="#a53317"/><rect x="143" y="96" width="440" height="268" rx="20" fill="#fe672e"/>
+ <rect x="151" y="76" width="440" height="268" rx="20" fill="url(#paper)"/>
+ <text x="185" y="201" font-family="serif" font-size="147" font-weight="bold" fill="#e95322">“</text>
+ <path d="M280 146h260m-260 32h197M185 223h331m-331 30h242" stroke="#773424" stroke-width="11" stroke-linecap="round"/>
+ <text x="185" y="313" font-family="monospace" font-size="21" fill="#752e20">QuoteVault</text>
+ </g>
+ <g fill="#371b16" stroke="#ffac74" stroke-width="3"><path d="M490 280v70a64 20 0 0 0 128 0v-70Z"/><ellipse cx="554" cy="280" rx="64" ry="20"/><path d="M490 303a64 20 0 0 0 128 0m-128 24a64 20 0 0 0 128 0" fill="none"/></g>
+</svg>

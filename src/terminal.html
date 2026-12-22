@@ -1,0 +1,19 @@
+  <dialog id="shell" aria-labelledby="shell-title">
+    <div class="term-head">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="shell-title">asim@portfolio: ~</span>
+      <button class="close" aria-label="Close terminal"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="term-log">
+      <div class="intro-line">Asim’s portfolio terminal</div>
+      <p>Portfolio simulator · Type <b>help</b> for commands. Press Esc to exit.</p>
+      <div id="output" role="log" aria-label="Terminal history" aria-live="polite"></div>
+      <form id="command">
+        <label for="line">asim@portfolio<span>:~$</span></label>
+        <input id="line" placeholder="help" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Terminal command" maxlength="180" enterkeyhint="send">
+      </form>
+    </div>
+    <div class="examples" aria-label="Try a command">
+      <button>neofetch</button><button>status</button><button>projects</button><button>skills</button><button>contact</button><button>clear</button>
+    </div>
+  </dialog>

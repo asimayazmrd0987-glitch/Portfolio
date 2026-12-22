@@ -10,3 +10,5 @@ Asim-Ayaz-Preview.html
 __pycache__/
 *.pyc
 
+dist/
+.lighthouseci/

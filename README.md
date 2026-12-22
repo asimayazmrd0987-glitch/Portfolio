@@ -1,75 +1,90 @@
-# Asim Ayaz · Portfolio
+# Asim Ayaz · Portfolio 7.0
 
-A personal portfolio for Linux, infrastructure and developer tooling. [Production address](https://portfolio-linux3.vercel.app/) · [MathVerse](https://mathverse-linux3.vercel.app/)
+A responsive DevOps portfolio with nine project case studies, seven engineering notes, a read-only status dashboard, two ClickLytics videos and an interactive terminal. The design keeps the original DM fonts, portrait, orange orbit, AA mark and dark theme.
 
-The site is plain HTML, CSS and JavaScript. The fonts, portrait, artwork and public résumé are included. No application build, package installation, account, database, tracking code or API key is needed.
+**Start here.** Extract the ZIP. The folder containing `package.json` and `vercel.json` is the project root. Deploy this whole project, including `api/`, `src/` and `tools/`. The generated `dist/` folder alone cannot run the dashboard API. The site uses root-relative paths, so preview it over HTTP.
 
-## Preview on Windows
+## Run on Windows, Fedora or macOS
 
-Extract the entire archive. Open `index.html` in a modern browser. Keep the folders intact. The portable HTML edition embeds the same files and downloads the résumé when you use its résumé button. On the website that button opens the PDF in a new tab. External projects require internet access, and browsers can restrict copying to the clipboard from a local file.
-
-For an HTTP preview with Python installed, run this in the extracted folder and visit [localhost:8000](http://localhost:8000/).
+Use Node.js 22 or 24 with npm. No third-party npm dependency or account is needed for a normal build.
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm test
+npm start
 ```
 
-## Update the existing GitHub and Vercel project
+Open [localhost:4173](http://127.0.0.1:4173/). Stop the server with Ctrl+C. Rebuild after editing with `npm run build`. The server reads the refreshed files. Restart after editing the API.
 
-1. Open the local clone already linked to Vercel. Run `git status`. Commit or set aside unrelated work first. Keep the existing hidden `.git` directory.
-2. Copy the **contents** of the extracted folder into the existing project root. Replace the old homepage and bring over the complete `assets` folder. Keep `index.html` beside `site.js`, `styles.css` and `vercel.json`. Merge existing ignore rules or Vercel settings if you have customized them.
-3. Review any old files in your repository. The old `profile.jpg`, `portfolio.webp` and `Asim_Ayaz_Resume.pdf` are unused. The new résumé is `assets/Asim-Ayaz-Resume.pdf`. Check that you are comfortable sharing everything staged, especially any older PDF. A previously committed file can remain in Git history even after a later deletion.
-4. Open the homepage locally. If Node.js is available, run `node --test` from the repository root.
-5. From the existing clone, run the following commands. Review the staged file list before committing.
+## Upgrade your existing Vercel site
+
+1. Work in the GitHub repository already linked to your Vercel project. Save any uncommitted work before merging files. A branch such as `portfolio-v7` lets you review the preview first.
+2. Copy the **contents** of the extracted folder into the repository root. Keep its existing .git directory. Include hidden files, especially .github/workflows. Merge any unrelated local settings you want to keep. The old root homepage, styles and scripts are superseded by src/. Only dist/ is served as static content.
+3. Review the changed files. Remove obsolete personal documents from the repository if appropriate. Git history can still contain previous files. Stage only the portfolio files you intend to publish.
+4. In Vercel, keep the existing project and production domain. Select **Other** as the framework, use the folder with package.json as the root, and use **Node.js 22 or 24**. Remove conflicting dashboard overrides. The included vercel.json builds with **npm run build** and publishes **dist**. No environment variable is required for the base site.
+5. Commit and push your branch. Check the preview on a phone and laptop, then merge into your configured production branch when ready. A preview URL can require access even when the production domain is public.
+
+Example commands for a branch in the existing clone, starting before copying files:
 
 ```sh
-git add index.html styles.css site.js assets tools tests README.md LICENSE vercel.json .gitignore .gitattributes .vercelignore
+git status
+git switch -c portfolio-v7
+```
+
+After copying and reviewing the files:
+
+```sh
+npm test
+git add src tools api tests .github/workflows .gitignore .gitattributes .vercelignore .dockerignore
+git add package.json package-lock.json vercel.json Dockerfile README.md LICENSE lighthouserc.json originals
 git diff --cached --stat
-git commit -m "Redesign portfolio and add project walkthroughs"
-git push
+git commit -m "Publish portfolio 7 with engineering case studies and status dashboard"
+git push -u origin portfolio-v7
 ```
 
-Use the production branch configured for your Vercel project. If your workflow uses pull requests, merge the reviewed branch into that branch. The included static configuration uses the repository root, framework **Other**, output directory `.` and no build command. If the old project has a custom build command in the dashboard, clear it for this version. Your existing Vercel project can keep the same domain.
+If you use GitHub Desktop, the same branch and commit process works through its interface. Original artwork under originals/ is provided for regeneration. Review the original portrait before committing it to a public repository. Deployments only need the optimized assets under src/assets.
 
-After deploying, check the production domain in a signed-out window. Test the PDF, project links, mobile menu, terminal and copy-email control. A Vercel sign-in page can indicate that you opened a protected deployment URL. Check the [deployment protection settings](https://vercel.com/docs/deployment-protection) for the production domain.
+## Verify the deployment
 
-## Edit the site
+- Visit the production domain while signed out. Check /, /projects/quotevault/, /notes/kubernetes/, /api/status, /robots.txt and /sitemap.xml. Try a missing URL to verify the 404 page.
+- Open the PDF and test its project links after production goes live. The PDF links use the production address, including in local previews.
+- Open the terminal and try `help`, `projects`, `open 2`, `git log`, `status`, `resume` and `theme`. Docker and Kubernetes commands are labeled simulations. The terminal never executes a system shell.
+- Test both ClickLytics players. YouTube loads only after a click. Direct links remain available if embedding is blocked. The X profile is retained from the previous site. Automated checks can receive 403 there.
+- Check the public homepage headers with `curl.exe -I https://portfolio-linux3.vercel.app/` on Windows or `curl -I https://portfolio-linux3.vercel.app/` on Linux. The earlier address returned X-Robots-Tag noindex. A sitemap cannot override that header. Verify that the intended public domain is assigned to production. Vercel may apply noindex to generated URLs. Keep previews unindexed. If you choose a new domain, set SITE_URL and regenerate the PDF. See [Vercel response headers](https://vercel.com/docs/headers/response-headers) and [Google indexing guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
 
-| File | What to change |
-| --- | --- |
-| `index.html` | Bio, availability, skills, contact links, metadata and six project entries |
-| `styles.css` | Layout, color variables, typography, portrait treatment and responsive breakpoints |
-| `site.js` | Navigation, project dialogs, terminal shortcuts, local time and clipboard behavior |
-| `assets/work/` | Seven original SVG illustrations for the projects. These are illustrative previews. |
-| `assets/mark.svg` | AA monogram and favicon |
-| `assets/asim.png` | Supplied photo, stored with the extension corresponding to its actual PNG format |
-| `assets/Asim-Ayaz-Resume.pdf` | One-page public résumé, with professional email and no personal phone number |
-| `tools/resume.py` | Optional editable résumé source. Run with Python and ReportLab to regenerate the PDF. |
-| `tools/surface.mjs` | Rebuild the MathVerse mesh graphic with Node.js |
-| `tools/preview.mjs` | Rebuild the single-file preview with Node.js |
-| `tests/site.test.mjs` | Built-in Node tests for site structure, assets, links and preview packaging |
+## Dashboard and optional services
 
-The cutout is an SVG mask in the homepage, shaped for this portrait. If you change the photo, adjust the silhouette and mask. Keep the Open Graph URL and domain in sync if you switch domains. Edit the short bio and contact output in `site.js` alongside the site text.
+The serverless function in api/status.js contacts three fixed public homepages using HEAD, plus the public DevOps-Projects repository for recent commits and its most recent Actions run. It accepts no user-provided target. It displays observations from the server location and the current portfolio build environment, build time and revision. An HTTP response does not test the entire application. A failed workflow is shown as a failure. A missing response is not evidence of downtime.
 
-To add another project, duplicate a project article in `#more`. Give it a unique ID, a new illustration, title, accessible button name, description and links. Update the automated counts. The terminal gets project titles from the page. The first three cards are always visible. A direct URL ending in `#project-math` opens the MathVerse details.
+The response uses a five-minute shared cache with stale refresh and a short in-process cache. Clicking Refresh may return a cached reading. GitHub rate limits or network failures can leave individual sections unavailable. The rest of the site stays usable.
 
-## Terminal
+| Optional setting | Where | Effect |
+| --- | --- | --- |
+| SITE_URL | Vercel environment | HTTPS origin for canonical URLs, sitemap and preview metadata. Defaults to https://portfolio-linux3.vercel.app |
+| WEB_ANALYTICS=1 | Vercel production environment | After enabling [Web Analytics](https://vercel.com/docs/analytics/quickstart) in Vercel, redeploy to include the first-party analytics script. Disabled by default. |
+| ENABLE_MONITOR=true | GitHub repository variable under Settings → Secrets and variables → Actions → Variables | Enables the scheduled sampling workflow on the default branch. |
+| MONITOR_REPO | Vercel environment | Optional public owner/repository name holding the measurement branch. Defaults to Vercel's Git repository owner and slug when available. |
 
-Press the backtick key or use **Terminal**. Try `help`, `whoami`, `projects`, `open 3`, `cat skills.txt`, `open contact` or `sudo hire-me`. Press Escape to close. The up and down keys browse the current page's command history. Commands navigate the portfolio locally. The simulator has no shell access.
+For historical measurements, use a **public portfolio repository** with Actions enabled. The optional workflow needs contents write access. It creates a separate portfolio-metrics branch containing only metrics.json. Use Actions → Sample public sites → Run workflow on the default branch to collect the first sample. It runs every six hours and retains 30 days of data. The percentage is successful HTTP samples divided by scheduled observations actually recorded, including failed probes. Missed workflow runs are absent. The Docker value is the measured local image size and commit of the portfolio container in the workflow, independent of the Vercel runtime. No registry credentials are used. Leave the monitor disabled if you prefer to avoid scheduled jobs or branch writes. If your deployment provider builds every branch, exclude portfolio-metrics from preview builds.
 
-## Optional rebuilds
+## Project evidence and content
 
-Use a recent Node.js release for tests and the HTML exporter. The browser site works without Node. The Python helper is needed only when rebuilding the résumé from its text source.
+- The featured work is QuoteVault, K8s Cafe and MyShell. The Cloud filter groups container and orchestration projects relevant to cloud learning. It makes no claim of a production AWS deployment.
+- Case studies link to the available public repositories, code files, manifests and live sites. The previous inaccessible laboratory repository and unavailable DevOps Dojo demo are excluded. Client work links only to the public site.
+- The updated one-page PDF uses the original education, experience and certification information. Dates, duties and results for internships were included only where supplied. Review the wording before applying. The project covers are illustrations. The video covers come from ClickLytics.
+- Optional QuoteVault results appear only when you supply measurements. With your own QuoteVault container already running locally, run `node tools/measure-quotevault.mjs` to record image size and a memory sample. To add measured tests passed, pipeline duration and time to readiness, append those three numbers in order, with times in seconds. Review src/quotevault-results.json and rebuild. Delete that file to remove the snapshot. The helper only reads Docker metadata and statistics.
+- Update src/projects.mjs for cards and case studies, src/notes.mjs for articles and videos, src/*.html for page sections, src/styles.css for design and src/site.js for interactions. Update the terminal bio when changing your details. Edit tools/build.mjs for page templates, metadata and navigation between articles. Update test counts if you change the collection size.
+- The files under dist/ are generated. Changes there are overwritten on the next build.
 
-```sh
-node tools/surface.mjs
-python -m pip install reportlab
-python tools/resume.py
-node --test
-node tools/preview.mjs
-```
+## Verification and optional rebuilds
+
+- `npm test` runs the build and checks local links, page counts, fragments, metadata, the PDF, static fallbacks and mocked status responses. `npm run links` checks public links after building. HTTP 404 and 410 fail the job. Rate limits and ambiguous responses are warnings.
+- The checks workflow runs on pushes, pull requests and a weekly schedule. Lighthouse CI tests the homepage and QuoteVault page. Reports are stored as GitHub Actions artifacts. For local use with Chrome installed, run `npx --yes @lhci/cli@0.15.1 autorun` after the build with port 4173 free.
+- Optional browser tests require Python Playwright and Chromium. Install with `python -m pip install playwright` and `python -m playwright install chromium`. Start the site, then run `python tests/browser.py` in another terminal. Set CHROME to an existing Chromium executable if needed. Set AXE to a local axe.min.js for accessibility checks. The UI test stubs external responses and video playback.
+- To edit the résumé, install ReportLab with `python -m pip install reportlab`. Edit tools/resume.py and run `python tools/resume.py`, then rebuild. If changing domains, set the same SITE_URL in your local shell and on Vercel. PowerShell example: `$env:SITE_URL="https://your-domain.example"`.
+- Optimized images and the social preview are included. To regenerate them, install Python Playwright, Chromium and ImageMagick. Run the preview server on port 4173, then `python tools/media.py` in another terminal. Set MAGICK to magick for ImageMagick 7. Rebuild afterwards.
+- Optional local container preview: `docker build -t asim-portfolio .` followed by `docker run --rm -p 127.0.0.1:4173:4173 asim-portfolio`.
 
 ## Credits
 
-The project retains Asim Ayaz’s supplied [MIT license](LICENSE). The portrait, personal details and résumé identify Asim Ayaz. If you adapt this portfolio, replace them with your own materials. DM Sans and DM Mono are bundled under their respective SIL Open Font Licenses in `assets/fonts`. Project names and product marks belong to their respective owners.
-
+Original site code and new portfolio source retain Asim Ayaz's MIT license. The bundled DM Sans and DM Mono fonts have their own OFL files. Personal details, portrait, résumé, ClickLytics thumbnails and third-party marks belong to their respective owners. Replace personal materials before reusing the design.
